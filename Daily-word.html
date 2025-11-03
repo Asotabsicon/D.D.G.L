@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Word - D.D.G.L.</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Background Music -->
+    <audio id="background-music" loop muted>
+        <source src="https://assets.codepen.io/1468070/Serenity.mp3" type="audio/mpeg">
+    </audio>
+
+    <nav>
+        <div class="logo">
+            <svg class="logo-img" width="40" height="40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#f39c12" />
+                        <stop offset="100%" stop-color="#e67e22" />
+                    </linearGradient>
+                </defs>
+                <path d="M50 28 C40 18,28 22,28 38 C28 54,50 72,50 72 C50 72,72 54,72 38 C72 22,60 18,50 28Z" fill="url(#logoGradient)"/>
+                <rect x="47" y="35" width="6" height="25" fill="#fff"/>
+                <rect x="35" y="47" width="30" height="6" fill="#fff"/>
+            </svg>
+            <h1>D.D.G.L.</h1>
+        </div>
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="menu-icon">&#9776;</label>
+        <ul class="menu-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="mission.html">Our Mission</a></li>
+            <li><a href="daily-word.html" class="active">Daily Word</a></li>
+            <li><a href="donate.html" class="btn donate-btn">Donate Now</a></li>
+        </ul>
+    </nav>
+
+    <button id="music-toggle" class="music-toggle-btn">🔇 Music Off</button>
+
+    <section class="hero-section">
+        <div class="container">
+            <h1>Today's Scripture</h1>
+            <p>Your daily nourishment from God's Word</p>
+        </div>
+    </section>
+
+    <section class="alt-bg">
+        <div class="container">
+            <div class="daily-verse">
+                <div class="verse-header">
+                    <h2>Today's Verse</h2>
+                    <p class="verse-date" id="current-date">Loading date...</p>
+                </div>
+                <div class="verse-content">
+                    <p class="scripture">"The Lord is close to the brokenhearted and saves those who are crushed in spirit."</p>
+                    <p class="reference">- Psalm 34:18 (NIV)</p>
+                </div>
+                <div class="verse-reflection">
+                    <h3>Reflection</h3>
+                    <p>When you feel broken or overwhelmed, remember that God is especially near to you in those moments. His presence brings comfort, healing, and the strength to carry on. You are never alone in your struggles.</p>
+                </div>
+                <div class="verse-actions">
+                    <button class="btn" onclick="shareVerse()"><i class="fas fa-share"></i> Share This Verse</button>
+                    <button class="btn btn-outline" onclick="saveVerse()"><i class="fas fa-bookmark"></i> Save for Later</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>Previous Verses</h2>
+            <div class="previous-verses">
+                <div class="previous-verse">
+                    <p class="scripture">"Cast all your anxiety on him because he cares for you."</p>
+                    <p class="reference">- 1 Peter 5:7 (NIV)</p>
+                    <p class="date">Yesterday</p>
+                </div>
+                <div class="previous-verse">
+                    <p class="scripture">"I can do all this through him who gives me strength."</p>
+                    <p class="reference">- Philippians 4:13 (NIV)</p>
+                    <p class="date">2 days ago</p>
+                </div>
+                <div class="previous-verse">
+                    <p class="scripture">"The Lord is my strength and my shield; my heart trusts in him, and he helps me."</p>
+                    <p class="reference">- Psalm 28:7 (NIV)</p>
+                    <p class="date">3 days ago</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="alt-bg">
+        <div class="container">
+            <h2>Subscribe to Daily Verses</h2>
+            <p>Receive our daily scripture directly in your email each morning</p>
+            <form class="subscription-form">
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="submit" class="btn">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 D.D.G.L. Ministry. All rights reserved.</p>
+            <p>Faith | Hope | Love</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Set current date
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString('en-US', { 
+            weekday: 'long', 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric' 
+        });
+
+        function shareVerse() {
+            const verse = document.querySelector('.scripture').textContent;
+            const reference = document.querySelector('.reference').textContent;
+            const text = `${verse} ${reference} - Shared from Daily Dose of God's Love`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Today\'s Scripture',
+                    text: text,
+                    url: window.location.href
+                });
+            } else {
+                alert('Verse copied to clipboard!');
+            }
+        }
+
+        function saveVerse() {
+            alert('Verse saved to your favorites!');
+        }
+    </script>
+</body>
+</html>
